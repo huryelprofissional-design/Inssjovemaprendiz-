@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSS Jovem Aprendiz — Seu Futuro Começa Hoje</title>
+  <meta name="description" content="Entenda como o INSS protege sua carreira desde o primeiro dia como aprendiz. Simule suas contribuições e descubra seus direitos previdenciários." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f7f2eb;
+      --warm: #ede4d4;
+      --brown-dark: #251508;
+      --brown: #6b3f1e;
+      --brown-mid: #9b6440;
+      --green-dark: #1a3d2b;
+      --green: #2d6a46;
+      --green-mid: #4a9068;
+      --green-light: #7bbf96;
+      --gold: #c8922a;
+      --muted: #7a5c42;
+      --border: rgba(107,63,30,0.15);
+      --shadow: rgba(44,26,10,0.10);
+      --white: #fff;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--brown-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITIES ─── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--warm); color: var(--brown); font-size: 11px;
+      font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(2rem,5vw,3.2rem);
+      font-weight: 900; line-height: 1.15; color: var(--brown-dark); margin-bottom: 16px;
+    }
+    .section-title em { color: var(--green); font-style: italic; }
+    .section-sub { font-size: 1.1rem; color: var(--muted); font-weight: 300; line-height: 1.7; max-width: 580px; margin-bottom: 56px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 999px; background: var(--green);
+      color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none;
+      border: none; cursor: pointer;
+      box-shadow: 0 8px 28px rgba(45,106,70,.28);
+      transition: transform .18s, box-shadow .18s, opacity .18s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(45,106,70,.35); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 999px; border: 2px solid var(--border);
+      color: var(--brown); font-weight: 600; font-size: 1rem; text-decoration: none;
+      background: transparent; cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .btn-ghost:hover { background: var(--warm); border-color: var(--brown-mid); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(45,106,70,.1); color: var(--green);
+      font-size: 11px; font-weight: 700; letter-spacing: .05em;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 4px 24px var(--shadow);
+      transition: transform .22s, box-shadow .22s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px var(--shadow); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+      background: rgba(247,242,235,.93); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background .25s, box-shadow .25s;
+    }
+    nav.scrolled { background: rgba(255,255,255,.95); box-shadow: 0 2px 24px var(--shadow); }
+    .nav-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 900; color: var(--brown-dark); }
+    .nav-logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .18s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      padding: 8px 22px; border-radius: 999px; background: var(--green);
+      color: #fff; font-weight: 600; font-size: .875rem; text-decoration: none;
+      transition: opacity .18s, transform .18s;
+    }
+    .nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+    .nav-mobile-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .nav-mobile-btn span { display: block; width: 24px; height: 2px; background: var(--brown-dark); border-radius: 2px; transition: all .25s; }
+    @media(max-width:768px){
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: flex; }
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh; display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 64px;
+      padding: 100px 28px 64px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 40%, rgba(45,106,70,.08) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(107,63,30,.06) 0%, transparent 55%);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px; border-radius: 999px; margin-bottom: 28px;
+      background: rgba(45,106,70,.1); border: 1px solid rgba(45,106,70,.25);
+      color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .blink { animation: blink 1.4s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+    .hero-title {
+      font-family: var(--font-display); font-size: clamp(2.4rem,5.5vw,4rem);
+      font-weight: 900; line-height: 1.1; color: var(--brown-dark); margin-bottom: 24px;
+    }
+    .hero-title em { color: var(--green); font-style: italic; }
+    .hero-sub { font-size: 1.15rem; color: var(--muted); font-weight: 300; line-height: 1.75; max-width: 440px; margin-bottom: 36px; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 52px; }
+    .hero-stats { display: flex; gap: 40px; padding-top: 36px; border-top: 1px solid var(--border); }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2.2rem;
+      font-weight: 900; color: var(--green); line-height: 1;
+    }
+    .stat-label { font-size: .75rem; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .hero-visual { position: relative; z-index: 2; }
+    .hero-img-wrap {
+      width: 100%; aspect-ratio: 1; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 24px 80px rgba(44,26,10,.18);
+      position: relative;
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-img-wrap .float-card {
+      position: absolute; bottom: 28px; left: 28px; right: 28px;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+      border-radius: 16px; padding: 16px 20px;
+      box-shadow: 0 8px 32px rgba(44,26,10,.14);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .float-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(45,106,70,.12); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .float-card-text strong { display: block; font-size: .875rem; color: var(--brown-dark); font-weight: 700; }
+    .float-card-text span { font-size: .75rem; color: var(--muted); }
+    @media(max-width:900px){
+      #hero { grid-template-columns: 1fr; padding: 96px 20px 60px; gap: 48px; }
+      .hero-visual { display: none; }
+    }
+
+    /* ─── COMO FUNCIONA ─── */
+    #como-funciona { background: var(--cream); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 24px; }
+    .step-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; padding: 36px 28px;
+      box-shadow: 0 4px 24px var(--shadow);
+      position: relative; overflow: hidden;
+      transition: transform .22s, box-shadow .22s;
+    }
+    .step-card:hover { transform: translateY(-5px); box-shadow: 0 18px 48px var(--shadow); }
+    .step-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); border-radius: 24px 24px 0 0; }
+    .step-num {
+      position: absolute; top: 12px; right: 18px;
+      font-family: var(--font-display); font-size: 3.5rem; font-weight: 900;
+      color: var(--green); opacity: .08; line-height: 1;
+    }
+    .step-icon {
+      width: 52px; height: 52px; border-radius: 16px; margin-bottom: 20px;
+      background: rgba(45,106,70,.1); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem;
+    }
+    .step-title {
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 700; color: var(--brown-dark); margin-bottom: 10px;
+    }
+    .step-desc { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── BENEFITS ─── */
+    #beneficios { background: var(--brown-dark); position: relative; overflow: hidden; }
+    #beneficios::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 80% at 0% 50%, rgba(45,106,70,.22) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 100% 20%, rgba(107,63,30,.28) 0%, transparent 60%);
+    }
+    .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .benefits-label { border-color: rgba(255,255,255,.15) !important; background: rgba(255,255,255,.08) !important; color: var(--green-light) !important; }
+    .benefits-title { color: #fff !important; }
+    .benefits-sub { color: rgba(255,255,255,.55) !important; }
+    .benefit-item {
+      display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px;
+      border-radius: 16px; border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.05); margin-bottom: 12px;
+      transition: background .18s;
+    }
+    .benefit-item:hover { background: rgba(255,255,255,.09); }
+    .benefit-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px;
+      background: rgba(255,255,255,.1); display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem;
+    }
+    .benefit-title { font-size: .9rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .benefit-desc { font-size: .8rem; color: rgba(255,255,255,.5); line-height: 1.55; }
+    .benefits-visual { position: relative; }
+    .benefits-img-wrap {
+      width: 100%; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    .benefits-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .benefits-badge {
+      position: absolute; top: 28px; right: -16px;
+      background: var(--green); color: #fff; border-radius: 16px; padding: 14px 20px;
+      box-shadow: 0 8px 32px rgba(45,106,70,.4);
+      text-align: center;
+    }
+    .benefits-badge strong { display: block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; line-height: 1; }
+    .benefits-badge span { font-size: .7rem; opacity: .85; }
+    @media(max-width:900px){
+      .benefits-grid { grid-template-columns: 1fr; }
+      .benefits-visual { display: none; }
+    }
+
+    /* ─── SIMULATOR ─── */
+    #simulador { background: var(--warm); }
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .sim-card { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 36px; box-shadow: 0 4px 24px var(--shadow); }
+    .sim-card-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .slider-group { margin-bottom: 28px; }
+    .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .slider-label { font-size: .875rem; font-weight: 500; color: var(--muted); }
+    .slider-val { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--green); }
+    input[type=range] {
+      -webkit-appearance: none; width: 100%; height: 5px;
+      border-radius: 999px; background: var(--warm); cursor: pointer; outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 0 3px rgba(45,106,70,.2);
+      transition: transform .15s;
+    }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+    .result-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-row-label { font-size: .875rem; color: var(--muted); }
+    .result-row-val { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--green); }
+    .result-total { background: var(--warm); border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .result-total-label { font-size: .875rem; font-weight: 600; color: var(--brown-dark); }
+    .result-total-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--green); }
+    .sim-tip { background: var(--green); color: #fff; border-radius: 20px; padding: 24px 28px; margin-top: 20px; }
+    .sim-tip h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .sim-tip p { font-size: .85rem; opacity: .88; line-height: 1.6; }
+    @media(max-width:860px){
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── TIMELINE ─── */
+    #timeline { background: var(--cream); }
+    .timeline-wrap { position: relative; padding-left: 48px; }
+    .timeline-wrap::before {
+      content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--green), var(--green-light), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-dot {
+      position: absolute; left: -40px; top: 8px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--green); color: #fff; display: flex; align-items: center;
+      justify-content: center; font-size: 1rem;
+      box-shadow: 0 0 0 5px rgba(45,106,70,.15);
+    }
+    .timeline-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px 28px;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .timeline-card:hover { transform: translateX(4px); box-shadow: 0 8px 32px var(--shadow); }
+    .timeline-age { font-size: .75rem; font-weight: 700; color: var(--green); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .timeline-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 6px; }
+    .timeline-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ─── */
+    #depoimentos { background: var(--warm); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 24px; }
+    .testimonial-img { height: 220px; overflow: hidden; background: var(--warm); position: relative; }
+    .testimonial-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .testimonial-img:hover img { transform: scale(1.04); }
+    .testimonial-body { padding: 24px; }
+    .testimonial-quote {
+      font-size: .95rem; color: var(--brown-dark); line-height: 1.7;
+      font-style: italic; margin-top: 10px; margin-bottom: 16px;
+    }
+    .testimonial-name { font-size: .8rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ─── FAQ ─── */
+    #faq { background: var(--cream); }
+    .faq-container { max-width: 780px; margin: 0 auto; }
+    .faq-item { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; background: var(--white); }
+    .faq-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 24px; cursor: pointer; background: none; border: none;
+      text-align: left; transition: background .15s;
+    }
+    .faq-btn:hover { background: var(--warm); }
+    .faq-question { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brown-dark); }
+    .faq-icon { font-size: 1.4rem; color: var(--green); transition: transform .25s; flex-shrink: 0; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { display: none; padding: 0 24px 20px; border-top: 1px solid var(--border); }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-answer p { font-size: .9rem; color: var(--muted); line-height: 1.7; padding-top: 16px; }
+    .faq-note {
+      margin-top: 40px; padding: 24px 28px; border-radius: 20px;
+      border: 1px solid var(--border); background: rgba(45,106,70,.05); text-align: center;
+    }
+    .faq-note p { font-size: .875rem; color: var(--muted); }
+    .faq-note strong { color: var(--green); }
+
+    /* ─── CTA ─── */
+    #cta {
+      background: var(--green-dark);
+      position: relative; overflow: hidden; text-align: center; padding: 120px 24px;
+    }
+    #cta::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(45,106,70,.4) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 80% 100%, rgba(200,146,42,.2) 0%, transparent 55%);
+    }
+    .cta-label { border-color: rgba(255,255,255,.2) !important; background: rgba(255,255,255,.1) !important; color: rgba(255,255,255,.9) !important; }
+    .cta-title { color: #fff !important; }
+    .cta-title em { color: var(--green-light) !important; }
+    .cta-sub { color: rgba(255,255,255,.6) !important; margin: 0 auto 40px !important; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--green); font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 999px; text-decoration: none;
+      transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,.28); }
+    .btn-outline-white {
+      border: 2px solid rgba(255,255,255,.35); color: #fff;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 30px; border-radius: 999px; text-decoration: none;
+      font-weight: 600; transition: border-color .18s, background .18s;
+    }
+    .btn-outline-white:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.08); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--cream); border-top: 1px solid var(--border);
+      padding: 32px 24px; text-align: center;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 1.2rem; font-weight: 900; color: var(--brown-dark); margin-bottom: 8px; }
+    .footer-logo span { color: var(--green); }
+    footer p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── CHAT BOT ─── */
+    .chat-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9000;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--green); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      box-shadow: 0 8px 28px rgba(45,106,70,.4); cursor: pointer; border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .chat-fab:hover { transform: scale(1.1); box-shadow: 0 14px 40px rgba(45,106,70,.5); }
+    .chat-window {
+      position: fixed; bottom: 100px; right: 28px; z-index: 9000;
+      width: 360px; max-width: calc(100vw - 40px);
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: 0 24px 80px rgba(44,26,10,.2);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .chat-window.open { display: flex; }
+    .chat-header {
+      background: var(--green); color: #fff; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-header-title { font-weight: 700; font-size: .95rem; }
+    .chat-header-sub { font-size: .75rem; opacity: .8; }
+    .chat-close { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; opacity: .8; }
+    .chat-close:hover { opacity: 1; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 260px; max-height: 340px; }
+    .chat-msg { max-width: 88%; font-size: .875rem; line-height: 1.55; padding: 12px 16px; border-radius: 18px; }
+    .chat-msg.bot { background: var(--warm); color: var(--brown-dark); align-self: flex-start; border-bottom-left-radius: 6px; }
+    .chat-msg.user { background: var(--green); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+    .chat-msg.loading { opacity: .6; }
+    .chat-input-row { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--border); }
+    .chat-input {
+      flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+      font-family: var(--font-body); font-size: .875rem; outline: none; background: var(--warm); color: var(--brown-dark);
+      transition: border-color .18s;
+    }
+    .chat-input:focus { border-color: var(--green); }
+    .chat-send {
+      padding: 10px 16px; border-radius: 12px; background: var(--green); color: #fff;
+      border: none; cursor: pointer; font-size: 1rem; transition: opacity .18s;
+    }
+    .chat-send:hover { opacity: .85; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+    .chip {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--warm); color: var(--brown); font-size: .78rem; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .chip:hover { background: rgba(45,106,70,.1); border-color: var(--green); color: var(--green); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media(prefers-reduced-motion:reduce){ .fade-up { opacity:1; transform:none; transition:none; } }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:640px){
+      .section { padding: 72px 0; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .stat-num { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ▸ NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">INSS <span>Jovem</span></div>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#beneficios">Benefícios</a></li>
+    <li><a href="#simulador">Simulador</a></li>
+    <li><a href="#depoimentos">Histórias</a></li>
+    <li><a href="#faq">Dúvidas</a></li>
+  </ul>
+  <a href="#simulador" class="nav-cta">Simular agora</a>
+  <div class="nav-mobile-btn" id="mobile-btn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ▸ HERO -->
+<section id="hero">
+  <div class="hero-content fade-up">
+    <div class="hero-badge">
+      <span class="blink">●</span> Seu futuro começa aqui
+    </div>
+    <h1 class="hero-title">
+      INSS Jovem Aprendiz —<br>
+      <em>Seu Futuro Começa Hoje</em>
+    </h1>
+    <p class="hero-sub">
+      Entenda como o INSS protege sua carreira desde o primeiro dia como aprendiz. Simule suas contribuições e descubra seus direitos previdenciários.
+    </p>
+    <div class="hero-buttons">
+      <a href="#simulador" class="btn-primary">🧮 Simular agora</a>
+      <a href="#como-funciona" class="btn-ghost">Saiba mais</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">35 anos</div>
+        <div class="stat-label">Tempo de contribuição<br>para se aposentar</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Proteção desde<br>o primeiro mês</div>
+      </div>
+      <div>
+        <div class="stat-num">8%</div>
+        <div class="stat-label">FGTS acumulado<br>mensalmente</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="animation-delay:.15s">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=900&q=85" alt="Jovens profissionais em ambiente de trabalho" loading="eager" />
+      <div class="float-card">
+        <div class="float-card-icon">🏆</div>
+        <div class="float-card-text">
+          <strong>Proteção garantida em lei</strong>
+          <span>Direitos desde o 1º dia de trabalho</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ COMO FUNCIONA -->
+<section id="como-funciona" class="section">
+  <div class="container">
+    <span class="section-label">⚙️ Como Funciona</span>
+    <h2 class="section-title">Seu INSS funciona de forma <em>simples e automática</em></h2>
+    <p class="section-sub">Entenda passo a passo como o sistema de previdência social protege você desde o primeiro dia de trabalho.</p>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-bar"></div>
+        <div class="step-num">1</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Registro automático</div>
+        <p class="step-desc">Ao ser contratado como aprendiz, você é automaticamente registrado no INSS. Sem burocracia, sem papelada extra.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.1s">
+        <div class="step-bar"></div>
+        <div class="step-num">2</div>
+        <div class="step-icon">💰</div>
+        <div class="step-title">Desconto na folha</div>
+        <p class="step-desc">O empregador desconta a alíquota INSS direto do seu salário. Para aprendiz, começa em 5% até R$ 1.412.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.2s">
+        <div class="step-bar"></div>
+        <div class="step-num">3</div>
+        <div class="step-icon">🛡️</div>
+        <div class="step-title">Proteção imediata</div>
+        <p class="step-desc">Desde o primeiro mês, você está protegido contra acidentes, doenças e tem direito a benefícios previdenciários.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.3s">
+        <div class="step-bar"></div>
+        <div class="step-num">4</div>
+        <div class="step-icon">📊</div>
+        <div class="step-title">Acúmulo de tempo</div>
+        <p class="step-desc">Cada mês trabalhado conta para sua aposentadoria. O tempo nunca "zera", mesmo se você trocar de emprego.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ BENEFÍCIOS -->
+<section id="beneficios" class="section">
+  <div class="container">
+    <div class="benefits-grid">
+      <div>
+        <span class="section-label benefits-label">🎁 Seus Direitos</span>
+        <h2 class="section-title benefits-title">Benefícios que <em>protegem você</em></h2>
+        <p class="section-sub benefits-sub">Como jovem aprendiz, você tem acesso a uma série de benefícios que poucos conhecem. Conheça seus direitos.</p>
+        <div>
+          <div class="benefit-item fade-up">
+            <div class="benefit-icon">🏥</div>
+            <div>
+              <div class="benefit-title">Auxílio-Doença</div>
+              <div class="benefit-desc">Se você ficar doente ou sofrer um acidente, recebe 91% do seu salário enquanto se recupera.</div>
+            </div>
+          </div>
+          <div class="benefit-item fade-up" style="transition-delay:.1s">
+            <div class="benefit-icon">👶</div>
+            <div>
+              <div class="benefit-title">Salário-Maternidade</div>
+              <div class="benefit-desc">Mães recebem 4 meses de salário integral sem perder a renda durante a gravidez.</div>
+            </div>
+          </div>
+          <div class="benefit-item fade-up" style="transition-delay:.2s">
+            <div class="benefit-icon">👨‍👩‍👧</div>
+            <div>
+              <div class="benefit-title">Pensão por Morte</div>
+              <div class="benefit-desc">Seus dependentes (filhos, cônjuge) recebem benefício mensal se algo acontecer com você.</div>
+            </div>
+          </div>
+          <div class="benefit-item fade-up" style="transition-delay:.3s">
+            <div class="benefit-icon">🏖️</div>
+            <div>
+              <div class="benefit-title">Aposentadoria</div>
+              <div class="benefit-desc">Após 35 anos de contribuição, você se aposenta com renda vitalícia garantida pelo governo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-visual fade-up">
+        <div class="benefits-img-wrap">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=85" alt="Jovens aprendizes trabalhando" loading="lazy" />
+        </div>
+        <div class="benefits-badge">
+          <strong>+4M</strong>
+          <span>jovens<br>protegidos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ SIMULADOR -->
+<section id="simulador" class="section">
+  <div class="container">
+    <span class="section-label">🧮 Simulador</span>
+    <h2 class="section-title">Simule seu <em>patrimônio previdenciário</em></h2>
+    <p class="section-sub">Ajuste os controles abaixo e veja em tempo real quanto você acumula em INSS e FGTS.</p>
+    <div class="sim-grid">
+      <!-- Inputs -->
+      <div class="sim-card fade-up">
+        <div class="sim-card-title">💰 Seus Dados</div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Salário mensal</span>
+            <span class="slider-val" id="sal-val">R$ 1.412,00</span>
+          </div>
+          <input type="range" id="salary" min="1000" max="10000" step="100" value="1412" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Sua idade</span>
+            <span class="slider-val" id="age-val">18 anos</span>
+          </div>
+          <input type="range" id="age" min="14" max="65" step="1" value="18" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Anos de contribuição</span>
+            <span class="slider-val" id="yrs-val">5 anos</span>
+          </div>
+          <input type="range" id="years" min="1" max="40" step="1" value="5" />
+        </div>
+      </div>
+      <!-- Results -->
+      <div class="fade-up" style="transition-delay:.1s">
+        <div class="sim-card" style="margin-bottom:20px">
+          <div class="sim-card-title">📊 Seus Resultados</div>
+          <div class="result-row">
+            <span class="result-row-label">Alíquota aplicada</span>
+            <span class="result-row-val" id="r-aliquot">5,0% 🎓</span>
+          </div>
+          <div class="result-row">
+            <span class="result-row-label">Desconto INSS mensal</span>
+            <span class="result-row-val" id="r-inss-m">R$ 70,60</span>
+          </div>
+          <div class="result-row">
+            <span class="result-row-label">Total INSS acumulado</span>
+            <span class="result-row-val" id="r-inss-t">R$ 4.236,00</span>
+          </div>
+          <div class="result-row">
+            <span class="result-row-label">FGTS acumulado</span>
+            <span class="result-row-val" id="r-fgts">R$ 6.777,60</span>
+          </div>
+          <div class="result-row">
+            <span class="result-row-label">Sua idade ao final</span>
+            <span class="result-row-val" id="r-final-age">23 anos</span>
+          </div>
+          <div class="result-total">
+            <span class="result-total-label">Patrimônio total</span>
+            <span class="result-total-val" id="r-total">R$ 11.013,60</span>
+          </div>
+        </div>
+        <div class="sim-tip">
+          <h4>💡 Dica Importante</h4>
+          <p>Esses valores são estimativas. Consulte sempre um especialista em previdência social para decisões financeiras importantes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ TIMELINE -->
+<section id="timeline" class="section">
+  <div class="container">
+    <span class="section-label">🗓️ Sua Jornada</span>
+    <h2 class="section-title">Cada fase da sua <em>vida profissional</em></h2>
+    <p class="section-sub">Veja como o INSS acompanha você em cada etapa da carreira, do aprendizado à aposentadoria.</p>
+    <div class="timeline-wrap">
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot">🌱</div>
+        <div class="timeline-card">
+          <div class="timeline-age">14–24 anos • Jovem Aprendiz</div>
+          <div class="timeline-title">Primeiro emprego com carteira assinada</div>
+          <p class="timeline-desc">Alíquota reduzida de 5% até R$ 1.412. Proteção imediata contra acidentes. Conta de FGTS aberta em seu nome.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up" style="transition-delay:.1s">
+        <div class="timeline-dot">📈</div>
+        <div class="timeline-card">
+          <div class="timeline-age">25–35 anos • Construindo carreira</div>
+          <div class="timeline-title">Crescimento e novos empregos</div>
+          <p class="timeline-desc">Alíquota progressiva conforme salário. Tempo de contribuição acumula mesmo ao trocar de empresa. Direito a auxílio-doença após 12 meses.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up" style="transition-delay:.2s">
+        <div class="timeline-dot">🏠</div>
+        <div class="timeline-card">
+          <div class="timeline-age">35–45 anos • Maturidade profissional</div>
+          <div class="timeline-title">Estabilidade e proteção familiar</div>
+          <p class="timeline-desc">Pensão por morte protege sua família. Salário-maternidade garantido. FGTS pode financiar a casa própria.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up" style="transition-delay:.3s">
+        <div class="timeline-dot">🏆</div>
+        <div class="timeline-card">
+          <div class="timeline-age">50+ anos • Aposentadoria</div>
+          <div class="timeline-title">Recompensa de décadas de trabalho</div>
+          <p class="timeline-desc">Quem começa aos 14 pode se aposentar por tempo de contribuição antes dos 50 anos! Renda vitalícia garantida.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ TESTIMONIALS -->
+<section id="depoimentos" class="section">
+  <div class="container">
+    <span class="section-label">⭐ Histórias Reais</span>
+    <h2 class="section-title">Jovens aprendizes que <em>se beneficiaram do INSS</em></h2>
+    <p class="section-sub">Histórias de jovens que aproveitaram seus direitos previdenciários e fizeram a diferença na própria vida.</p>
+    <div class="testimonials-grid">
+      <div class="card fade-up">
+        <div class="testimonial-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Joana — Auxílio Doença" loading="lazy" />
+        </div>
+        <div class="testimonial-body">
+          <span class="tag">🏥 Auxílio Doença</span>
+          <p class="testimonial-quote">"Fraturei o braço no serviço com 17 anos. Como tinha INSS ativo, recebi auxílio por incapacidade por 45 dias — sem perder renda."</p>
+          <div class="testimonial-name">Joana, 17 anos • Auxiliar Administrativa</div>
+        </div>
+      </div>
+      <div class="card fade-up" style="transition-delay:.12s">
+        <div class="testimonial-img">
+          <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80" alt="Camila — Maternidade" loading="lazy" />
+        </div>
+        <div class="testimonial-body">
+          <span class="tag">👶 Maternidade</span>
+          <p class="testimonial-quote">"Fiquei 4 meses recebendo salário-maternidade pelo INSS aos 19 anos. Um direito garantido que muitos jovens não sabem que têm."</p>
+          <div class="testimonial-name">Camila, 19 anos • Aprendiz em RH</div>
+        </div>
+      </div>
+      <div class="card fade-up" style="transition-delay:.24s">
+        <div class="testimonial-img">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" alt="Roberto — Aposentadoria" loading="lazy" />
+        </div>
+        <div class="testimonial-body">
+          <span class="tag">🏖️ Aposentadoria</span>
+          <p class="testimonial-quote">"Comecei como aprendiz aos 14. Quando completei 35 anos de contribuição, me aposentei aos 52 — antes de todos os colegas."</p>
+          <div class="testimonial-name">Roberto, 52 anos • Ex-aprendiz</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="faq-container">
+      <span class="section-label">❓ Dúvidas Frequentes</span>
+      <h2 class="section-title">Perguntas que <em>todo aprendiz faz</em></h2>
+      <div style="margin-top:40px">
+        <div class="faq-item">
+          <button class="faq-btn">
+            <span class="faq-question">O INSS é descontado automaticamente?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Sim! O empregador desconta direto na folha de pagamento e repassa ao governo. Você já está sendo protegido automaticamente desde o primeiro mês.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">
+            <span class="faq-question">Se eu parar de trabalhar, perco tudo?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Não! O tempo de contribuição já acumulado fica guardado. Quando você voltar a trabalhar com carteira assinada, retoma de onde parou. O INSS nunca "zera".</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">
+            <span class="faq-question">Posso receber auxílio-doença sendo aprendiz?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Sim! Para acidente, carência zero. Para doenças comuns, basta ter 12 contribuições. Você começa a ter esse direito muito rápido.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">
+            <span class="faq-question">O FGTS é diferente do INSS?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Sim! São fundos distintos. O INSS paga benefícios coletivos. O FGTS (8% do seu salário) vai para uma conta individual no seu nome — esse dinheiro é 100% seu.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">
+            <span class="faq-question">Quanto tempo preciso para me aposentar?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Por tempo de contribuição: 35 anos (homens) ou 30 anos (mulheres). Por idade: 65 anos (homens) ou 62 anos (mulheres), com pelo menos 15 anos de contribuição.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">
+            <span class="faq-question">Minha família fica protegida se algo me acontecer?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Sim! A pensão por morte garante que seus dependentes (filhos menores, cônjuge) recebam benefício mensal do INSS. Vale a partir da primeira contribuição.</p></div>
+        </div>
+      </div>
+      <div class="faq-note">
+        <p>Ainda tem dúvidas? Use o <strong>chat de IA</strong> no canto inferior direito para tirar suas dúvidas sobre INSS e previdência social.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ CTA -->
+<section id="cta">
+  <div class="container" style="position:relative;z-index:2">
+    <span class="section-label cta-label">🚀 Comece Agora</span>
+    <h2 class="section-title cta-title" style="max-width:640px;margin:0 auto 16px">Proteja seu futuro <em>desde o primeiro dia</em></h2>
+    <p class="section-sub cta-sub">Simule suas contribuições, conheça seus direitos e comece a construir sua segurança financeira hoje mesmo.</p>
+    <div class="cta-buttons">
+      <a href="#simulador" class="btn-white">🧮 Simular meu INSS</a>
+      <a href="#como-funciona" class="btn-outline-white">Aprender mais</a>
+    </div>
+  </div>
+</section>
+
+<!-- ▸ FOOTER -->
+<footer>
+  <div class="footer-logo">INSS <span>Jovem</span></div>
+  <p>Dados baseados na legislação previdenciária brasileira vigente &bull; <strong>Consulte sempre um especialista</strong> para decisões financeiras &bull; Imagens via Unsplash</p>
+</footer>
+
+<!-- ▸ CHAT FAB -->
+<button class="chat-fab" id="chat-fab" aria-label="Abrir chat">💬</button>
+<div class="chat-window" id="chat-window">
+  <div class="chat-header">
+    <div>
+      <div class="chat-header-title">🤖 Assistente INSS Jovem</div>
+      <div class="chat-header-sub">Tire suas dúvidas sobre previdência social</div>
+    </div>
+    <button class="chat-close" id="chat-close">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-msgs">
+    <div class="chat-msg bot">Olá! 👋 Sou o assistente virtual do INSS Jovem. Posso te ajudar com dúvidas sobre contribuições, benefícios, alíquotas e seus direitos como aprendiz. Como posso ajudar?</div>
+  </div>
+  <div class="chips" id="chat-chips">
+    <span class="chip">Qual minha alíquota?</span>
+    <span class="chip">Quando recebo auxílio-doença?</span>
+    <span class="chip">O que é FGTS?</span>
+    <span class="chip">Posso me aposentar cedo?</span>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Escreva sua dúvida..." />
+    <button class="chat-send" id="chat-send">➤</button>
+  </div>
+</div>
+
+<script>
+/* ─── NAV SCROLL ─── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 48);
+});
+
+/* ─── FADE IN ─── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+/* ─── FAQ ACCORDION ─── */
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+/* ─── SIMULATOR ─── */
+const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+const salEl = document.getElementById('salary');
+const ageEl = document.getElementById('age');
+const yrsEl = document.getElementById('years');
+
+function calc() {
+  const sal = +salEl.value, age = +ageEl.value, yrs = +yrsEl.value;
+  document.getElementById('sal-val').textContent = fmt(sal);
+  document.getElementById('age-val').textContent = age + ' anos';
+  document.getElementById('yrs-val').textContent = yrs + ' anos';
+
+  let aliq;
+  if(age < 18 && sal <= 1412) aliq = 0.05;
+  else if(sal <= 1412) aliq = 0.075;
+  else if(sal <= 2666.68) aliq = 0.09;
+  else if(sal <= 4000.03) aliq = 0.12;
+  else aliq = 0.14;
+
+  const inssM = sal * aliq;
+  const inssT = inssM * 12 * yrs;
+  const fgtsT = sal * 0.08 * 12 * yrs;
+
+  document.getElementById('r-aliquot').textContent = (aliq*100).toFixed(1)+'%' + (age<18&&sal<=1412?' 🎓':'');
+  document.getElementById('r-inss-m').textContent = fmt(inssM);
+  document.getElementById('r-inss-t').textContent = fmt(inssT);
+  document.getElementById('r-fgts').textContent = fmt(fgtsT);
+  document.getElementById('r-final-age').textContent = (age+yrs) + ' anos';
+  document.getElementById('r-total').textContent = fmt(inssT+fgtsT);
+}
+[salEl,ageEl,yrsEl].forEach(el => el.addEventListener('input', calc));
+calc();
+
+/* ─── CHAT ─── */
+const fab = document.getElementById('chat-fab');
+const win = document.getElementById('chat-window');
+const closeBtn = document.getElementById('chat-close');
+const msgs = document.getElementById('chat-msgs');
+const input = document.getElementById('chat-input');
+const sendBtn = document.getElementById('chat-send');
+const chips = document.getElementById('chat-chips');
+
+fab.addEventListener('click', () => { win.classList.toggle('open'); if(win.classList.contains('open')) input.focus(); });
+closeBtn.addEventListener('click', () => win.classList.remove('open'));
+
+function addMsg(text, cls) {
+  const d = document.createElement('div');
+  d.className = 'chat-msg ' + cls;
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+const botKnowledge = {
+  'alíquota': 'Como jovem aprendiz com salário até R$ 1.412, sua alíquota é reduzida para apenas 5%! Esse é um benefício exclusivo para quem tem menos de 18 anos. Acima desse salário, começa em 7,5% e sobe progressivamente até 14%.',
+  'auxílio': 'Para receber auxílio-doença em caso de acidente de trabalho, a carência é zero — você já está protegido desde o primeiro dia! Para doenças comuns, precisa de 12 contribuições mensais. O valor é 91% do seu salário de benefício.',
+  'fgts': 'O FGTS é um fundo separado do INSS. Seu empregador deposita 8% do seu salário todo mês em uma conta no seu nome na Caixa Econômica Federal. Você pode sacar em caso de demissão sem justa causa, compra de imóvel ou doenças graves.',
+  'aposentar': 'Quem começa a trabalhar cedo tem vantagem enorme! Por tempo de contribuição: 35 anos (homens) ou 30 anos (mulheres). Quem entra com 14 anos como aprendiz pode se aposentar antes dos 50! Por idade mínima: 65 anos (homens) ou 62 anos (mulheres).',
+  'maternidade': 'O salário-maternidade garante 4 meses de salário integral para mães. Você precisa de 10 meses de contribuição. É pago pelo INSS diretamente, então não depende do empregador. Pais adotivos também têm direito!',
+  'pensão': 'A pensão por morte é paga aos seus dependentes (filhos menores de 21 anos, cônjuge) caso você faleça. Vale a partir da primeira contribuição ao INSS — sem período de carência!',
+  'default': 'Boa pergunta! O INSS Jovem protege você em várias situações: acidentes de trabalho (sem carência), doenças (12 meses), maternidade (10 meses), e aposentadoria após anos de contribuição. Quer saber mais sobre algum benefício específico?'
+};
+
+async function sendMessage(text) {
+  if(!text.trim()) return;
+  addMsg(text, 'user');
+  input.value = '';
+  chips.style.display = 'none';
+
+  const loading = addMsg('Pensando...', 'bot loading');
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'Você é um assistente especialista em previdência social brasileira focado em jovens aprendizes. Responda de forma clara, amigável e objetiva. Use emojis com moderação. Foque em INSS, FGTS, benefícios previdenciários, alíquotas para aprendizes e direitos trabalhistas. Sempre oriente a consultar um especialista para decisões importantes. Responda em português brasileiro. Seja conciso (máximo 3 parágrafos).',
+        messages: [{ role: 'user', content: text }]
+      })
+    });
+    const data = await resp.json();
+    loading.remove();
+    const answer = data.content?.[0]?.text || 'Desculpe, não consegui processar sua pergunta agora. Tente novamente!';
+    addMsg(answer, 'bot');
+  } catch(err) {
+    loading.remove();
+    // Offline fallback with local knowledge
+    const lower = text.toLowerCase();
+    let answer = botKnowledge.default;
+    for(const [key, val] of Object.entries(botKnowledge)) {
+      if(lower.includes(key)) { answer = val; break; }
+    }
+    addMsg(answer, 'bot');
+  }
+}
+
+sendBtn.addEventListener('click', () => sendMessage(input.value));
+input.addEventListener('keydown', e => { if(e.key === 'Enter') sendMessage(input.value); });
+chips.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => sendMessage(chip.textContent));
+});
+</script>
+</body>
+</html>
